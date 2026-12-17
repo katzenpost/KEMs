@@ -173,7 +173,10 @@ pub(crate) fn reed_solomon_decode(msg: &mut [u8], cdw: &[u8], p: &HqcParameters)
         let denominator = evaluate_poly(&sigma_odd, p.delta, beta);
         // gf_inverse(0) = 0, so a zero denominator leaves the byte unchanged.
         let value = gf_mul(numerator, gf_inverse(denominator)) as u8;
-        *byte = cdw[pos] ^ (value & 0u8.wrapping_sub(error[pos]));
+        // `Choice` keeps LLVM from turning the mask into a branch on whether
+        // this position is in error (HQC v5.1.1 hides the same mask).
+        let has_error = ctutils::Choice::from_u8_nz(error[pos]).to_u8_mask();
+        *byte = cdw[pos] ^ (value & has_error);
     }
 }
 

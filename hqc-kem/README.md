@@ -19,7 +19,7 @@ HQC uses concatenated Reed-Solomon + Reed-Muller error correction with the Fujis
 - [NIST Post-Quantum Cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography) - NIST PQC project page
 - [HQC Official Site](https://pqc-hqc.org/) - Reference implementations, specifications, and KAT vectors
 - [HQC v5.1 Specification](https://pqc-hqc.org/doc/hqc_specifications_v5.1.pdf) - Full specification document (2026-11-09)
-- Tracks the [official reference implementation](https://gitlab.com/pqc-hqc/hqc) at tag `v5.1.0` (commit `06567cc`, 2026-10-26); all 100 official KAT vectors per level are verified
+- Tracks the [official reference implementation](https://gitlab.com/pqc-hqc/hqc) at tag `v5.1.1` (commit `0b97cb0`, 2026-12-16); all 100 official KAT vectors per level are verified (unchanged since `v5.1.0`)
 - Keys saved by earlier versions of this crate are not compatible. Raw secret keys from earlier versions are rejected by length, but 32-byte seeds saved through PKCS#8 or `KeyExport` still load without error and derive a different key pair
 
 ## Security Levels

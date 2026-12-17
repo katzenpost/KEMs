@@ -12,8 +12,8 @@ if [[ ! -x "$binary" ]]; then
     exit 1
 fi
 
-# The decoder flags one Reed-Solomon position with key 15 and none with keys 0, 1 and 2.
-comparison_keys=(1 2 15)
+# The decoder flags one Reed-Solomon message position with key 48 and none with keys 0, 1 and 2.
+comparison_keys=(1 2 48)
 for key in 0 "${comparison_keys[@]}"; do
     HQC_CHECKCT_KEY="$key" valgrind --quiet --tool=callgrind \
         --collect-atstart=no --toggle-collect=hqc_kem::code::code_decode \
